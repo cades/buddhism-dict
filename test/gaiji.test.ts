@@ -24,5 +24,5 @@ test("十的次方", () => {
 });
 
 test("沒把握的造字換成〓", () => {
-  assert.equal(restoreGaiji("右遶三\ue307"), "右遶三〓");
+  assert.equal(restoreGaiji("\ue2e8留外道"), "〓留外道");
 });
