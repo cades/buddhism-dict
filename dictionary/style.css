@@ -12,9 +12,21 @@ h1 {
 
 p {
 	line-height: 1.6;
+	margin: 0 0 0.7em;
+}
+
+.heading {
+	font-weight: bold;
+	margin-top: 1.4em;
+	margin-bottom: 0.2em;
+}
+
+.reference {
+	color: gray;
+	font-size: 90%;
+	margin-bottom: 0.2em;
 }
 
 .pronunciation {
 	color: gray;
-	margin-top: 0;
 }

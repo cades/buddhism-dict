@@ -1,18 +1,16 @@
 import { restoreGaiji } from "./gaiji.ts";
+import { type Paragraph, splitParagraphs } from "./layout.ts";
 import { DICTIONARY_NAME } from "./paths.ts";
 import { DICTIONARY_PAGE, type SiteEntry } from "./site.ts";
 
-export type Entry = { term: string; pronunciation: string | null; paragraphs: string[] };
+export type Entry = { term: string; pronunciation: string | null; paragraphs: Paragraph[] };
 
 export function toEntry({ term, text }: SiteEntry): Entry {
   const [, pronunciation, definition] = text.match(/^\[([^\]]*)\](.*)$/s) ?? [null, null, text];
   return {
     term: restoreGaiji(term),
     pronunciation,
-    paragraphs: restoreGaiji(definition)
-      .split("\n")
-      .map((paragraph) => paragraph.trim())
-      .filter(Boolean),
+    paragraphs: splitParagraphs(restoreGaiji(definition)),
   };
 }
 
@@ -31,7 +29,7 @@ function entryXml({ term, pronunciation, paragraphs }: Entry, index: number): st
     `<d:index d:value="${title}"/>`,
     `<h1>${title}</h1>`,
     ...(pronunciation ? [`<p class="pronunciation">${escapeXml(pronunciation)}</p>`] : []),
-    ...paragraphs.map((paragraph) => `<p>${escapeXml(paragraph)}</p>`),
+    ...paragraphs.map(({ kind, text }) => `<p class="${kind}">${escapeXml(text)}</p>`),
     "</d:entry>",
   ].join("\n");
 }

@@ -6,7 +6,10 @@ test("拆出拼音和段落", () => {
   assert.deepEqual(toEntry({ term: "某詞", text: "[mou3 ci2]　第一段[註]。\n　第二段。" }), {
     term: "某詞",
     pronunciation: "mou3 ci2",
-    paragraphs: ["第一段[註]。", "第二段。"],
+    paragraphs: [
+      { kind: "text", text: "第一段[註]。" },
+      { kind: "text", text: "第二段。" },
+    ],
   });
 });
 
@@ -14,7 +17,7 @@ test("沒有拼音的詞條也收", () => {
   assert.deepEqual(toEntry({ term: "某詞", text: "解釋。" }), {
     term: "某詞",
     pronunciation: null,
-    paragraphs: ["解釋。"],
+    paragraphs: [{ kind: "text", text: "解釋。" }],
   });
 });
 
@@ -26,11 +29,11 @@ test("去掉完全重複的詞條，同詞不同義的都留著", () => {
 
 test("書名的角括號每一個都留在內文裡", () => {
   const xml = dictionaryXml([toEntry({ term: "某詞", text: "[mou3]　見<甲經>、<乙經>。" })]);
-  assert.ok(xml.includes("<p>見&lt;甲經&gt;、&lt;乙經&gt;。</p>"));
+  assert.ok(xml.includes('<p class="text">見&lt;甲經&gt;、&lt;乙經&gt;。</p>'));
 });
 
 test("同一個詞的兩個詞條有不同的 id", () => {
-  const entry = { term: "伯耆", pronunciation: null, paragraphs: ["解釋。"] };
+  const entry = toEntry({ term: "伯耆", text: "解釋。" });
   const ids = [...dictionaryXml([entry, entry]).matchAll(/<d:entry id="(entry_\d+)"/g)].map(([, id]) => id);
   assert.deepEqual(ids, ["entry_1", "entry_2"]);
 });
