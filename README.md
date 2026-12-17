@@ -1,32 +1,56 @@
-# 佛教哲學大辭典 for Mac
+<h1 align="center">佛教哲學大辭典 for Mac</h1>
 
-把[創價學會御書檢索網](https://cht.sgilibrary.org/dictionary/)的佛教哲學大辭典，做成 Mac 內建「辭典」App 可以用的辭典。裝好以後，在任何 App 裡選取一個詞、按「查詢」就能看到解釋。
+<p align="center">
+  <b>在 Mac 上選取一個詞，就能查<a href="https://cht.sgilibrary.org/dictionary/">佛教哲學大辭典</a></b><br>
+  裝在內建的「辭典」App 裡，非官方
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/%E8%A9%9E%E6%A2%9D-17293-c2386b?style=for-the-badge&labelColor=12142b" alt="17293 個詞條">
+  <img src="https://img.shields.io/badge/macOS-%E8%BE%AD%E5%85%B8%20App-2ec4b6?style=for-the-badge&labelColor=12142b" alt="macOS 辭典 App">
+  <img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%9D-%E4%B8%80%E8%A1%8C%E6%8C%87%E4%BB%A4-ff7a45?style=for-the-badge&labelColor=12142b" alt="一行指令安裝">
+  <img src="https://img.shields.io/github/license/cades/buddhism-dict?style=for-the-badge&label=%E6%8E%88%E6%AC%8A&color=7a2e7e&labelColor=12142b" alt="授權">
+</p>
+
+<p align="center">
+  <img src="docs/demo.svg" alt="示範：在筆記裡選取異體同心、十界，按查詢，跳出佛教哲學大辭典的解釋" width="774">
+</p>
+
+## 可以做什麼
+
+| 特色 | 內容 |
+| --- | --- |
+| **選了就查** | 在 Safari、備忘錄這類 App 選取一個詞，按右鍵選「查詢」 |
+| **離線可用** | 整部辭典都裝在你的 Mac 裡 |
+| **長文分段** | 網站把原書的換行壓掉了，這裡照編號、出處等痕跡重新分段，一個字都沒有增減 |
+| **補回缺字** | 網站有約兩千處用了出版社自己造的字，一般電腦看不到，這裡大多換成真的字 |
 
 ## 安裝
 
-打開「終端機」，貼上這一行：
+打開「終端機」，貼上這一行，大約 1 分鐘：
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.sh | bash
 ```
 
-它會從網站抓整部辭典、做成辭典檔、裝到 `~/Library/Dictionaries`，大約 1 分鐘。不用先裝任何東西：沒有 Node.js 的話會暫時下載一份，用完就刪。想先看它做了什麼，打開 [`install.sh`](install.sh)。
-
 裝好後重新打開「辭典」App，到「設定」勾選「佛教哲學大辭典」。
 
-## 為什麼沒有提供做好的辭典檔
+不用先裝任何東西。它會從網站抓整部辭典、做成辭典檔、裝到 `~/Library/Dictionaries`；沒有 Node.js 的話會暫時下載一份，用完就刪。想先看它做了什麼，打開 [`install.sh`](install.sh)。
 
-這不是創價學會官方製作的，辭典內容的版權屬於創價學會。這個 repo 只放程式，請自己抓、自己用，不要把抓下來的內容或做好的辭典檔再散布出去。引用時請以原網站為準。
+要移除，刪掉 `~/Library/Dictionaries/佛教哲學大辭典.dictionary` 就好。
 
-## 和原網站不一樣的地方
+## 限制
 
-- **分段**：網站把原書的換行都壓掉了，整篇擠成一段。這裡照留下來的痕跡（編號、全形空格、「御書」等出處標籤）重新分段，沒有增減任何字。沒有留下痕跡的長文還是一整段。
-- **造字**：網站有約兩千處用了出版社自己造的字，在一般電腦上會變成空白或方框。能確定是哪個字的，已經換成真的字或編號，例如「阿閦佛」的「閦」；其餘約 30 處顯示成「〓」。對照表在 [`src/gaiji.ts`](src/gaiji.ts)，是從前後文、拼音和佛典原文推出來的，不是官方資料。同一個字有好幾種寫法時（例如「竈」「竃」）只選一種，字形可能和紙本不同。引用前請核對原網站。
-- **重複的詞條**：內容完全一樣的只留一個。同一個詞有兩種解釋的，兩個都保留。
+- 沒有提供做好的辭典檔。內容的版權屬於創價學會，請自己抓、自己用，不要把抓下來的內容或做好的辭典檔再散布出去。
+- 引用時請以原網站為準。換回來的缺字是從前後文、拼音和佛典原文推出來的，不是官方資料，字形也可能和紙本不同，對照表在 [`src/gaiji.ts`](src/gaiji.ts)。還有約 30 處顯示成「〓」。
+- 有些長文沒有留下分段的痕跡，還是一整段。
+- 內容完全一樣的詞條只留一個。同一個詞有兩種解釋的，兩個都保留。
+- 網站改版就可能抓不到。筆數和網站說的不一樣時會直接報錯，不會做出缺頁的辭典。
+- 只在 Apple 晶片的 Mac 上測過。
 
 ## 開發
 
-需要 Mac 和 [Node.js](https://nodejs.org) 22.18 以上。在 clone 下來的資料夾裡：
+需要 Mac 和 Node.js 22.18 以上。
 
 ```sh
 npm start                    # 下面三步一次做完
@@ -38,28 +62,22 @@ npm test
 npm run typecheck
 ```
 
-抓網站時關鍵字留空，網站就會列出整部辭典。一頁 1000 筆，總共 18 頁，每頁之間停 1 秒。筆數和網站說的不一樣、或網站改版時會直接報錯，不會做出缺頁的辭典。
-
-| 檔案 | 做什麼 |
-|---|---|
-| `install.sh` | 給一般使用者的一鍵安裝 |
-| `src/crawl.ts`、`src/site.ts` | 從網站抓整部辭典，存成 `gen/dictionary.json` |
+| 檔案 | 內容 |
+| --- | --- |
+| `install.sh` | 給一般使用者的一行安裝 |
+| `src/crawl.ts`、`src/site.ts` | 抓整部辭典，一頁 1000 筆，每頁之間停 1 秒 |
 | `src/gaiji.ts` | 把造字換成真的字 |
-| `src/layout.ts` | 把擠在一起的內文重新分段 |
+| `src/layout.ts` | 重新分段 |
 | `src/dictionary-xml.ts` | 轉成 Apple 辭典格式的 XML |
-| `src/toolkit.ts` | 下載 Apple 的辭典製作工具（Dictionary Development Kit），核對 SHA-256 |
-| `src/build.ts` | 用 Apple 的工具做出 `gen/佛教哲學大辭典.dictionary` |
-| `src/install.ts` | 安裝 |
+| `src/toolkit.ts` | 下載 Apple 的辭典製作工具，核對 SHA-256 |
+| `src/build.ts`、`src/install.ts` | 做成辭典檔、安裝 |
 | `dictionary/` | 辭典的基本資料和樣式 |
 
-### 辭典製作工具從哪裡來
-
-第一次執行 `npm run build` 時，會從 [nanoskript/dictionary-development-kit](https://github.com/nanoskript/dictionary-development-kit) 下載 Additional Tools for Xcode 14.1 裡的 Dictionary Development Kit，放到 `gen/`。Apple 官方的下載要登入，腳本沒辦法直接抓。
-
-想用官方下載的，到 [Apple 的下載頁](https://developer.apple.com/download/all/)找 Additional Tools for Xcode，把裡面的 `Dictionary Development Kit` 資料夾放到 `gen/`，就不會再去抓。
+Apple 的辭典製作工具（Dictionary Development Kit）官方下載要登入，所以第一次 `npm run build` 會從 [nanoskript/dictionary-development-kit](https://github.com/nanoskript/dictionary-development-kit) 下載 Xcode 14.1 的版本。想用官方的，到 [Apple 的下載頁](https://developer.apple.com/download/all/)找 Additional Tools for Xcode，把裡面的 `Dictionary Development Kit` 資料夾放到 `gen/`，就不會再去抓。
 
 ## 授權
 
-- **程式碼**：[MIT 授權](LICENSE)。
-- **辭典內容**：版權屬於創價學會，不在 MIT 範圍內。這個 repo 不含辭典內容。
-- **Apple 的辭典製作工具**：版權屬於 Apple，不在 MIT 範圍內，這個 repo 也不含。使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
+程式碼是 [MIT](LICENSE)，不包含這兩樣：
+
+- **辭典內容**：版權屬於創價學會。這個 repo 裡只有示範圖引用了幾行。
+- **Apple 的辭典製作工具**：版權屬於 Apple，這個 repo 不含，使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
