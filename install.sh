@@ -30,13 +30,15 @@ main() {
 
   workspace=$(mktemp -d)
   trap 'rm -rf "$workspace"' EXIT
+  export TMPDIR="$workspace"
 
   can_run_typescript || use_temporary_node
 
   mkdir "$workspace/source"
   curl -fsSL "$SOURCE_URL" | tar -xz -C "$workspace/source" --strip-components 1
   cd "$workspace/source"
-  npm_config_cache="$workspace/npm-cache" npm_config_omit=dev npm start
+  export npm_config_cache="$workspace/npm-cache" npm_config_omit=dev npm_config_update_notifier=false
+  npm start
 }
 
 main
