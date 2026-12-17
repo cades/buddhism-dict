@@ -1,38 +1,44 @@
 # 佛教哲學大辭典 for Mac
 
-使用[SGI御書檢索網](http://cht.sgilibrary.org/index.php)的資料產生 Mac 字典. 最新的字典檔可從[這裡下載](https://dl.dropboxusercontent.com/u/23400714/%E4%BD%9B%E6%95%99%E5%93%B2%E5%AD%B8%E5%A4%A7%E8%BE%AD%E5%85%B8.dictionary.zip).
+把[創價學會御書檢索網](https://cht.sgilibrary.org/dictionary/)的佛教哲學大辭典，做成 Mac 內建「辭典」App 可以用的辭典。裝好以後，在任何 App 裡選取一個詞、按「查詢」就能看到解釋。
 
-# 使用方式
+## 使用方式
 
-請先確認有安裝[nodejs](http://nodejs.org/) 與 gulp.
+需要 Mac 和 [Node.js](https://nodejs.org) 22.18 以上。Apple 晶片的 Mac 還需要 Rosetta，沒裝過的話先執行 `softwareupdate --install-rosetta`。
 
-```
-# install gulp globly (if not install yet)
-npm insatll -g gulp
-
-# install required packages
+```sh
 npm install
-
-# 3-step generate dictionary
-gulp crawl
-gulp copyXml
-gulp build
+npm run crawl                # 把整部辭典抓下來，約 1 分鐘
+npm run build                # 做成辭典檔
+npm run install-dictionary   # 裝到 ~/Library/Dictionaries
 ```
 
-# Commands
+裝好後打開「辭典」App，到「設定」勾選「佛教哲學大辭典」。
 
-`gulp crawl`  
-把檢索網的辭典內容爬下來, 並轉存成 Didtionary Development Kit 可用的 xml 檔
+## 為什麼沒有提供做好的辭典檔
 
-`gulp copyXml`  
-把轉好的 dict.xml 複製到 `Dictionary Development Kit/project_templates` 目錄下, 供 build 時使用
+辭典內容的版權屬於創價學會。這個 repo 只放程式，請自己抓、自己用，不要把抓下來的內容或做好的辭典檔再散布出去。
 
-`gulp build`  
-清除快取、重新建置字典檔並安裝.
+## 和原網站不一樣的地方
 
-`gulp install-xml-validator`  
-下載 xml 驗證工具
+- **造字**：網站有約兩千處用了出版社自己造的字，在一般電腦上會變成空白或方框。能確定的已經換成真的字或編號，例如「阿閦佛」的「閦」；沒有把握的約 60 處顯示成「〓」。對照表在 [`src/gaiji.ts`](src/gaiji.ts)，是從前後文和拼音推出來的，不是官方資料，引用前請核對原網站。
+- **重複的詞條**：內容完全一樣的只留一個。同一個詞有兩種解釋的，兩個都保留。
 
-`gulp validate`  
-驗證 xml 檔. 如正確無誤 task 會正常結束; 倘若有問題, task 會失敗.
+## 開發
 
+```sh
+npm test
+npm run typecheck
+```
+
+| 檔案 | 做什麼 |
+|---|---|
+| `src/crawl.ts`、`src/site.ts` | 從網站抓整部辭典，存成 `gen/dictionary.json` |
+| `src/gaiji.ts` | 把造字換成真的字 |
+| `src/dictionary-xml.ts` | 轉成 Apple 辭典格式的 XML |
+| `src/build.ts` | 用 Dictionary Development Kit 做出 `gen/佛教哲學大辭典.dictionary` |
+| `src/install.ts` | 安裝 |
+| `dictionary/` | 辭典的基本資料和樣式 |
+| `Dictionary Development Kit/` | Apple 的辭典製作工具。執行檔是給 Intel Mac 用的，所以 Apple 晶片需要 Rosetta |
+
+抓網站時關鍵字留空，網站就會列出整部辭典。一頁 1000 筆，總共 18 頁，每頁之間停 1 秒。筆數和網站說的不一樣、或網站改版時會直接報錯，不會做出缺頁的辭典。

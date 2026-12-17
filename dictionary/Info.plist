@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>zh_TW</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.cades.buddhism-dict</string>
+	<key>CFBundleName</key>
+	<string>佛教哲學大辭典</string>
+	<key>CFBundleShortVersionString</key>
+	<string>2.0</string>
+	<key>DCSDictionaryCopyright</key>
+	<string>內容版權所有 © 創價學會</string>
+	<key>DCSDictionaryManufacturerName</key>
+	<string>buddhism-dict</string>
+	<key>DCSDictionaryFrontMatterReferenceID</key>
+	<string>front_back_matter</string>
+</dict>
+</plist>
