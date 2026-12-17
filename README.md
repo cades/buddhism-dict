@@ -47,13 +47,19 @@ npm run typecheck
 | `src/gaiji.ts` | 把造字換成真的字 |
 | `src/layout.ts` | 把擠在一起的內文重新分段 |
 | `src/dictionary-xml.ts` | 轉成 Apple 辭典格式的 XML |
-| `src/build.ts` | 用 Dictionary Development Kit 做出 `gen/佛教哲學大辭典.dictionary` |
+| `src/toolkit.ts` | 下載 Apple 的辭典製作工具（Dictionary Development Kit），核對 SHA-256 |
+| `src/build.ts` | 用 Apple 的工具做出 `gen/佛教哲學大辭典.dictionary` |
 | `src/install.ts` | 安裝 |
 | `dictionary/` | 辭典的基本資料和樣式 |
-| `Dictionary Development Kit/` | Apple 的辭典製作工具，來自 Additional Tools for Xcode 14.1，Intel 和 Apple 晶片都能跑 |
+
+### 辭典製作工具從哪裡來
+
+第一次執行 `npm run build` 時，會從 [nanoskript/dictionary-development-kit](https://github.com/nanoskript/dictionary-development-kit) 下載 Additional Tools for Xcode 14.1 裡的 Dictionary Development Kit，放到 `gen/`。Apple 官方的下載要登入，腳本沒辦法直接抓。
+
+想用官方下載的，到 [Apple 的下載頁](https://developer.apple.com/download/all/)找 Additional Tools for Xcode，把裡面的 `Dictionary Development Kit` 資料夾放到 `gen/`，就不會再去抓。
 
 ## 授權
 
 - **程式碼**：[MIT 授權](LICENSE)。
 - **辭典內容**：版權屬於創價學會，不在 MIT 範圍內。這個 repo 不含辭典內容。
-- **`Dictionary Development Kit/`**：版權屬於 Apple，不在 MIT 範圍內，使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
+- **Apple 的辭典製作工具**：版權屬於 Apple，不在 MIT 範圍內，這個 repo 也不含。使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
