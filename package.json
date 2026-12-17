@@ -2,11 +2,13 @@
   "name": "buddhism-dict",
   "private": true,
   "type": "module",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "engines": {
     "node": ">=22.18"
   },
   "scripts": {
+    "prestart": "npm install",
+    "start": "npm run crawl && npm run build && npm run install-dictionary",
     "crawl": "node src/crawl.ts",
     "build": "node src/build.ts",
     "install-dictionary": "node src/install.ts",
