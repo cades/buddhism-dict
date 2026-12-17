@@ -1,14 +1,23 @@
 {
-  "name": "yushu-crawler",
+  "name": "buddhism-dict",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "crawl": "node src/crawl.ts",
+    "build": "node src/build.ts",
+    "install-dictionary": "node src/install.ts",
+    "test": "node --test",
+    "typecheck": "tsc"
+  },
   "dependencies": {
-    "request": "*",
-    "cheerio": "*",
-    "lazy.js": "*",
-    "q": "*",
-    "merge": "*"
+    "node-html-parser": "^9.0.22"
   },
   "devDependencies": {
-    "gulp": "^3.8.5",
-    "gulp-shell": "^0.2.7"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
   }
 }
