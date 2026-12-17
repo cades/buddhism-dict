@@ -2,7 +2,7 @@
   "name": "buddhism-dict",
   "private": true,
   "type": "module",
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "engines": {
     "node": ">=22.18"
   },
