@@ -1,0 +1,42 @@
+#!/bin/bash
+set -euo pipefail
+
+SOURCE_URL="https://github.com/cades/buddhism-dict/archive/refs/heads/master.tar.gz"
+NODE_URL="https://nodejs.org/dist/latest-v24.x"
+
+can_run_typescript() {
+  command -v npm >/dev/null && node -e 'process.exit(process.features.typescript ? 0 : 1)' 2>/dev/null
+}
+
+use_temporary_node() {
+  local arch=x64
+  [ "$(uname -m)" = arm64 ] && arch=arm64
+
+  echo "沒有合用的 Node.js，暫時下載一份，用完就刪"
+  cd "$workspace"
+  curl -fsSL "$NODE_URL/SHASUMS256.txt" | grep "darwin-$arch.tar.gz$" > node.sha256
+  curl -fSL --progress-bar -O "$NODE_URL/$(awk '{ print $2 }' node.sha256)"
+  shasum -a 256 -c node.sha256
+  mkdir node
+  tar -xzf node-*.tar.gz -C node --strip-components 1
+  export PATH="$workspace/node/bin:$PATH"
+}
+
+main() {
+  if [ "$(uname)" != Darwin ]; then
+    echo "這是給 Mac 用的辭典，其他系統不能裝" >&2
+    exit 1
+  fi
+
+  workspace=$(mktemp -d)
+  trap 'rm -rf "$workspace"' EXIT
+
+  can_run_typescript || use_temporary_node
+
+  mkdir "$workspace/source"
+  curl -fsSL "$SOURCE_URL" | tar -xz -C "$workspace/source" --strip-components 1
+  cd "$workspace/source"
+  npm_config_cache="$workspace/npm-cache" npm_config_omit=dev npm start
+}
+
+main

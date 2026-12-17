@@ -4,17 +4,15 @@
 
 ## 安裝
 
-需要 Mac 和 [Node.js](https://nodejs.org) 22.18 以上。
+打開「終端機」，貼上這一行：
 
 ```sh
-npm start
+curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.sh | bash
 ```
 
-這一行會把整部辭典抓下來、做成辭典檔、裝到 `~/Library/Dictionaries`，大約 1 分鐘。
+它會從網站抓整部辭典、做成辭典檔、裝到 `~/Library/Dictionaries`，大約 1 分鐘。不用先裝任何東西：沒有 Node.js 的話會暫時下載一份，用完就刪。想先看它做了什麼，打開 [`install.sh`](install.sh)。
 
 裝好後重新打開「辭典」App，到「設定」勾選「佛教哲學大辭典」。
-
-抓網站時關鍵字留空，網站就會列出整部辭典。一頁 1000 筆，總共 18 頁，每頁之間停 1 秒。筆數和網站說的不一樣、或網站改版時會直接報錯，不會做出缺頁的辭典。
 
 ## 為什麼沒有提供做好的辭典檔
 
@@ -28,23 +26,23 @@ npm start
 
 ## 開發
 
-`npm start` 的每一步也可以分開跑，例如改了排版只要重做後兩步，不用重抓網站：
+需要 Mac 和 [Node.js](https://nodejs.org) 22.18 以上。在 clone 下來的資料夾裡：
 
 ```sh
+npm start                    # 下面三步一次做完
 npm run crawl                # 抓網站，存成 gen/dictionary.json
 npm run build                # 做成辭典檔
-npm run install-dictionary   # 安裝
-```
+npm run install-dictionary   # 裝到 ~/Library/Dictionaries
 
-檢查：
-
-```sh
 npm test
 npm run typecheck
 ```
 
+抓網站時關鍵字留空，網站就會列出整部辭典。一頁 1000 筆，總共 18 頁，每頁之間停 1 秒。筆數和網站說的不一樣、或網站改版時會直接報錯，不會做出缺頁的辭典。
+
 | 檔案 | 做什麼 |
 |---|---|
+| `install.sh` | 給一般使用者的一鍵安裝 |
 | `src/crawl.ts`、`src/site.ts` | 從網站抓整部辭典，存成 `gen/dictionary.json` |
 | `src/gaiji.ts` | 把造字換成真的字 |
 | `src/layout.ts` | 把擠在一起的內文重新分段 |
