@@ -7,11 +7,10 @@
 需要 Mac 和 [Node.js](https://nodejs.org) 22.18 以上。
 
 ```sh
-npm install
-npm run crawl                # 把整部辭典抓下來，約 1 分鐘
-npm run build                # 做成辭典檔
-npm run install-dictionary   # 裝到 ~/Library/Dictionaries
+npm start
 ```
+
+這一行會把整部辭典抓下來、做成辭典檔、裝到 `~/Library/Dictionaries`，大約 1 分鐘。
 
 裝好後重新打開「辭典」App，到「設定」勾選「佛教哲學大辭典」。
 
@@ -28,6 +27,16 @@ npm run install-dictionary   # 裝到 ~/Library/Dictionaries
 - **重複的詞條**：內容完全一樣的只留一個。同一個詞有兩種解釋的，兩個都保留。
 
 ## 開發
+
+`npm start` 的每一步也可以分開跑，例如改了排版只要重做後兩步，不用重抓網站：
+
+```sh
+npm run crawl                # 抓網站，存成 gen/dictionary.json
+npm run build                # 做成辭典檔
+npm run install-dictionary   # 安裝
+```
+
+檢查：
 
 ```sh
 npm test
