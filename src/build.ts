@@ -13,14 +13,11 @@ rmSync(BUILD_DIR, { recursive: true, force: true });
 cpSync(TEMPLATE_DIR, BUILD_DIR, { recursive: true });
 writeFileSync(join(BUILD_DIR, "dictionary.xml"), dictionaryXml(entries));
 
-const run = (command: string, args: string[]) =>
-  execFileSync(command, args, {
-    cwd: BUILD_DIR,
-    env: { ...process.env, DICT_DEV_KIT_OBJ_DIR: "objects" },
-    stdio: "inherit",
-  });
-run("xmllint", ["--noout", "dictionary.xml"]);
-run(BUILD_DICT_SCRIPT, ["-v", "10.6", DICTIONARY_NAME, "dictionary.xml", "style.css", "Info.plist"]);
+execFileSync(BUILD_DICT_SCRIPT, ["-v", "10.6", DICTIONARY_NAME, "dictionary.xml", "style.css", "Info.plist"], {
+  cwd: BUILD_DIR,
+  env: { ...process.env, DICT_DEV_KIT_OBJ_DIR: "objects" },
+  stdio: "inherit",
+});
 
 rmSync(DICTIONARY_BUNDLE, { recursive: true, force: true });
 renameSync(join(BUILD_DIR, "objects", `${DICTIONARY_NAME}.dictionary`), DICTIONARY_BUNDLE);

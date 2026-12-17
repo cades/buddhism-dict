@@ -10,6 +10,7 @@
     "crawl": "node src/crawl.ts",
     "build": "node src/build.ts",
     "install-dictionary": "node src/install.ts",
+    "package": "node src/package.ts",
     "test": "node --test",
     "typecheck": "tsc"
   },
