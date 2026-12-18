@@ -12,6 +12,9 @@
     "crawl": "node src/crawl.ts",
     "build": "node src/build.ts",
     "install-dictionary": "node src/install.ts",
+    "premdx": "npm install",
+    "mdx": "npm run crawl && npm run build-mdx",
+    "build-mdx": "node src/build-mdx.ts",
     "test": "node --test",
     "typecheck": "tsc"
   },
