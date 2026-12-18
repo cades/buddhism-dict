@@ -1,13 +1,13 @@
-<h1 align="center">佛教哲學大辭典 for Mac</h1>
+<h1 align="center">佛教哲學大辭典 離線辭典</h1>
 
 <p align="center">
   <b>在 Mac 上選取一個詞，就能查<a href="https://cht.sgilibrary.org/dictionary/">佛教哲學大辭典</a></b><br>
-  裝在內建的「辭典」App 裡，非官方
+  也能做成 iPhone、Kobo 和其他辭典 App 用的字典檔，非官方
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/%E8%A9%9E%E6%A2%9D-17293-c2386b?style=for-the-badge&labelColor=12142b" alt="17293 個詞條">
-  <img src="https://img.shields.io/badge/macOS-%E8%BE%AD%E5%85%B8%20App-2ec4b6?style=for-the-badge&labelColor=12142b" alt="macOS 辭典 App">
+  <img src="https://img.shields.io/badge/%E6%94%AF%E6%8F%B4-Mac%E3%83%BBiPhone%E3%83%BBKobo-2ec4b6?style=for-the-badge&labelColor=12142b" alt="支援 Mac、iPhone、Kobo">
   <img src="https://img.shields.io/badge/%E5%AE%89%E8%A3%9D-%E4%B8%80%E8%A1%8C%E6%8C%87%E4%BB%A4-ff7a45?style=for-the-badge&labelColor=12142b" alt="一行指令安裝">
   <img src="https://img.shields.io/github/license/cades/buddhism-dict?style=for-the-badge&label=%E6%8E%88%E6%AC%8A&color=7a2e7e&labelColor=12142b" alt="授權">
 </p>
