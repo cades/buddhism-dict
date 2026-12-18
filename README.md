@@ -26,6 +26,7 @@
 | **補回缺字** | 網站有約兩千處用了出版社自己造的字，一般電腦看不到，這裡大多換成真的字 |
 | **iPhone 也能查** | 做成 MDX 檔，放進 MDict 這類辭典 App 離線查 |
 | **其他辭典 App** | 做成 StarDict 檔，給 GoldenDict、KOReader 這類 App 用 |
+| **Kobo 也能查** | 做成 Kobo 的自訂字典，看書時選取文字就能查 |
 
 ## 安裝
 
@@ -65,6 +66,25 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 
 做好的 `佛教哲學大辭典-StarDict.zip` 會放在「下載項目」，裡面是 `buddhism-dict.ifo`、`.idx`、`.dict.dz` 三個檔。能匯入 zip 的 App 直接匯入；要放資料夾的 App，把三個檔放進同一個資料夾。
 
+## 放到 Kobo
+
+Kobo 韌體 4.24 以後可以加自己的字典，不用改機。
+
+在 Mac 的「終端機」貼上這一行：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.sh | bash -s -- --kobo
+```
+
+做好的 `dicthtml-zh-zh.zip` 會放在「下載項目」。接著：
+
+1. 用 USB 線把 Kobo 接上 Mac。
+2. 在 Finder 打開 KOBOeReader，按 Command-Shift-. 顯示隱藏資料夾。
+3. 把 `dicthtml-zh-zh.zip` 放進 `.kobo/custom-dict`，沒有這個資料夾就自己建一個。
+4. 退出 Kobo。看書時選取文字，在查詢視窗切換到這部字典。
+
+Kobo 版要用 Go 編譯字典製作工具，沒有 Go 的話會暫時下載一份，用完就刪。
+
 ## 限制
 
 - 有些長文沒有留下分段的痕跡，還是一整段。
@@ -73,6 +93,7 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 - 網站改版就可能抓不到。筆數和網站說的不一樣時會直接報錯，不會做出缺頁的辭典。
 - iPhone 上要打開辭典 App 才能查，不能像 Mac 一樣選了就查。目前只在 MDict 上測過。
 - StarDict 檔還沒在 App 上測過，只用程式讀回來核對過。
+- Kobo 版還沒在機器上測過。長按中文可能只選到一個字，要拖曳把整個詞選起來；字典在查詢視窗顯示的名字也還不確定。
 - 只在 Apple 晶片的 Mac 上測過。
 
 ## 授權與版權
@@ -80,6 +101,7 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 - **程式碼**：[MIT 授權](LICENSE)。
 - **辭典內容**：版權屬於創價學會，不在 MIT 範圍內。這個 repo 不含辭典內容，只有示範圖引用了幾行。
 - **Apple 的辭典製作工具**：版權屬於 Apple，這個 repo 不含，使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
+- **Kobo 字典製作工具 dictutil**：版權屬於 Patrick Gaskin，[MIT 授權](https://github.com/pgaskin/dictutil/blob/master/LICENSE.md)。這個 repo 不含，做 Kobo 字典時才下載原始碼編譯。
 - **只供個人學習**：不提供做好的辭典檔。請自己抓、自己用，不要把抓下來的內容或做好的辭典檔再散布出去。
 
 這不是官方專案。網站怎麼說、這個專案怎麼配合，寫在 [COPYRIGHT.md](COPYRIGHT.md)。
@@ -90,11 +112,12 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 - **內容可能和原書不同**：換回來的缺字是從前後文、拼音和佛典原文推出來的，不是官方資料，字形也可能和紙本不同，對照表在 [`src/gaiji.ts`](src/gaiji.ts)。分段是照痕跡重排的，也可能分錯。引用之前請對照原網站或紙本。
 - **抓了自己用，責任自己負**：辭典是你的電腦自己去網站抓的。抓下來的內容和做好的辭典檔只能自己用，遵守網站的版權是你自己的責任。
 - **Apple 的工具不是從 Apple 下載**：一行安裝會從第三方備份下載 Apple 的辭典製作工具，並核對 SHA-256，確認和固定的版本一模一樣。介意的話，照下面「開發」的說明改用 Apple 官方的版本。
+- **Kobo 的工具改了一行才編得起來**：做 Kobo 字典時會下載 [dictutil](https://github.com/pgaskin/dictutil) 固定版本的原始碼，核對 SHA-256 後才編譯。它的 `go.sum` 把一個相依套件的雜湊記錯了，這裡換成 Go 官方校驗資料庫的值，其他相依套件照原樣驗證。詳見 [`src/dictgen.ts`](src/dictgen.ts)。
 - **不提供保證**：程式依 [MIT 授權](LICENSE)「按現狀」提供，作者不負任何保證或責任。
 
 ## 開發
 
-需要 Mac 和 Node.js 22.18 以上。
+需要 Mac 和 Node.js 22.18 以上；做 Kobo 字典還要 Go。
 
 ```sh
 npm start                    # 下面三步一次做完
@@ -106,6 +129,8 @@ npm run mdx                  # 抓網站，做成 iPhone 用的 gen/佛教哲學
 npm run build-mdx            # 已經抓過的話，只做 MDX
 npm run stardict             # 抓網站，做成 gen/stardict/ 裡的 StarDict 檔
 npm run build-stardict       # 已經抓過的話，只做 StarDict
+npm run kobo                 # 抓網站，做成 Kobo 用的 gen/kobo/dicthtml-zh-zh.zip
+npm run build-kobo           # 已經抓過的話，只做 Kobo 字典
 
 npm test
 npm run typecheck
@@ -121,6 +146,7 @@ npm run typecheck
 | `src/dictionary-xml.ts` | 轉成 Apple 辭典格式的 XML |
 | `src/mdx.ts`、`src/build-mdx.ts` | 做成 MDX 檔 |
 | `src/stardict.ts`、`src/build-stardict.ts` | 做成 StarDict 檔 |
+| `src/dictfile.ts`、`src/dictgen.ts`、`src/build-kobo.ts` | 做成 Kobo 字典：寫成 dictfile，再用 dictgen 轉檔 |
 | `src/toolkit.ts` | 下載 Apple 的辭典製作工具，核對 SHA-256 |
 | `src/build.ts`、`src/install.ts` | 做成辭典檔、安裝 |
 | `dictionary/` | 辭典的基本資料和樣式 |
