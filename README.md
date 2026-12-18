@@ -58,7 +58,7 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 - 還有約 30 處缺字推不出來，顯示成「〓」。
 - 內容完全一樣的詞條只留一個。同一個詞有兩種解釋的，兩個都保留。
 - 網站改版就可能抓不到。筆數和網站說的不一樣時會直接報錯，不會做出缺頁的辭典。
-- iPhone 上要打開辭典 App 才能查，不能像 Mac 一樣選了就查。
+- iPhone 上要打開辭典 App 才能查，不能像 Mac 一樣選了就查。目前只在 MDict 上測過。
 - 只在 Apple 晶片的 Mac 上測過。
 
 ## 授權與版權
