@@ -15,6 +15,9 @@
     "premdx": "npm install",
     "mdx": "npm run crawl && npm run build-mdx",
     "build-mdx": "node src/build-mdx.ts",
+    "prestardict": "npm install",
+    "stardict": "npm run crawl && npm run build-stardict",
+    "build-stardict": "node src/build-stardict.ts",
     "test": "node --test",
     "typecheck": "tsc"
   },
