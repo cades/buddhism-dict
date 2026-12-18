@@ -24,6 +24,7 @@
 | **離線可用** | 整部辭典都裝在你的 Mac 裡 |
 | **長文分段** | 網站把原書的換行壓掉了，這裡照編號、出處等痕跡重新分段，一個字都沒有增減 |
 | **補回缺字** | 網站有約兩千處用了出版社自己造的字，一般電腦看不到，這裡大多換成真的字 |
+| **iPhone 也能查** | 做成 MDX 檔，放進 MDict 這類辭典 App 離線查 |
 
 ## 安裝
 
@@ -39,12 +40,25 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 
 要移除，刪掉 `~/Library/Dictionaries/佛教哲學大辭典.dictionary` 就好。
 
+## 放到 iPhone
+
+iPhone 內建的「查詢」不能加自己的辭典，所以改做成 MDX 檔，給讀得了 MDX 的辭典 App 用，例如 [MDict](https://apps.apple.com/app/id389083586)、[aDict](https://apps.apple.com/app/id1483402597)。
+
+在 Mac 的「終端機」貼上這一行：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.sh | bash -s -- --mdx
+```
+
+做好的 `佛教哲學大辭典.mdx` 會放在「下載項目」。用 AirDrop 傳到 iPhone，再照那個 App 的說明匯入。
+
 ## 限制
 
 - 有些長文沒有留下分段的痕跡，還是一整段。
 - 還有約 30 處缺字推不出來，顯示成「〓」。
 - 內容完全一樣的詞條只留一個。同一個詞有兩種解釋的，兩個都保留。
 - 網站改版就可能抓不到。筆數和網站說的不一樣時會直接報錯，不會做出缺頁的辭典。
+- iPhone 上要打開辭典 App 才能查，不能像 Mac 一樣選了就查。
 - 只在 Apple 晶片的 Mac 上測過。
 
 ## 授權與版權
@@ -74,6 +88,9 @@ npm run crawl                # 抓網站，存成 gen/dictionary.json
 npm run build                # 做成辭典檔
 npm run install-dictionary   # 裝到 ~/Library/Dictionaries
 
+npm run mdx                  # 抓網站，做成 iPhone 用的 gen/佛教哲學大辭典.mdx
+npm run build-mdx            # 已經抓過的話，只做 MDX
+
 npm test
 npm run typecheck
 ```
@@ -84,7 +101,9 @@ npm run typecheck
 | `src/crawl.ts`、`src/site.ts` | 抓整部辭典，一頁 1000 筆，每頁之間停 1 秒 |
 | `src/gaiji.ts` | 把造字換成真的字 |
 | `src/layout.ts` | 重新分段 |
+| `src/entry.ts` | 整理詞條：去掉重複、補缺字、分段 |
 | `src/dictionary-xml.ts` | 轉成 Apple 辭典格式的 XML |
+| `src/mdx.ts`、`src/build-mdx.ts` | 做成 MDX 檔 |
 | `src/toolkit.ts` | 下載 Apple 的辭典製作工具，核對 SHA-256 |
 | `src/build.ts`、`src/install.ts` | 做成辭典檔、安裝 |
 | `dictionary/` | 辭典的基本資料和樣式 |

@@ -38,7 +38,14 @@ main() {
   curl -fsSL "$SOURCE_URL" | tar -xz -C "$workspace/source" --strip-components 1
   cd "$workspace/source"
   export npm_config_cache="$workspace/npm-cache" npm_config_omit=dev npm_config_update_notifier=false
-  npm start
+
+  if [ "${1:-}" = --mdx ]; then
+    npm run mdx
+    cp gen/佛教哲學大辭典.mdx "$HOME/Downloads/"
+    echo "放在「下載項目」裡：佛教哲學大辭典.mdx"
+  else
+    npm start
+  fi
 }
 
-main
+main "$@"

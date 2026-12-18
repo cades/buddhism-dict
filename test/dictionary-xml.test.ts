@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dictionaryXml, toEntry, withoutDuplicates } from "../src/dictionary-xml.ts";
+import { dictionaryXml } from "../src/dictionary-xml.ts";
+import { toEntry, withoutDuplicates } from "../src/entry.ts";
 
 test("拆出拼音和段落", () => {
   assert.deepEqual(toEntry({ term: "某詞", text: "[mou3 ci2]　第一段[註]。\n　第二段。" }), {
