@@ -41,12 +41,28 @@ curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.
 
 ## 限制
 
-- 沒有提供做好的辭典檔。內容的版權屬於創價學會，請自己抓、自己用，不要把抓下來的內容或做好的辭典檔再散布出去。
-- 引用時請以原網站為準。換回來的缺字是從前後文、拼音和佛典原文推出來的，不是官方資料，字形也可能和紙本不同，對照表在 [`src/gaiji.ts`](src/gaiji.ts)。還有約 30 處顯示成「〓」。
 - 有些長文沒有留下分段的痕跡，還是一整段。
+- 還有約 30 處缺字推不出來，顯示成「〓」。
 - 內容完全一樣的詞條只留一個。同一個詞有兩種解釋的，兩個都保留。
 - 網站改版就可能抓不到。筆數和網站說的不一樣時會直接報錯，不會做出缺頁的辭典。
 - 只在 Apple 晶片的 Mac 上測過。
+
+## 授權與版權
+
+- **程式碼**：[MIT 授權](LICENSE)。
+- **辭典內容**：版權屬於創價學會，不在 MIT 範圍內。這個 repo 不含辭典內容，只有示範圖引用了幾行。
+- **Apple 的辭典製作工具**：版權屬於 Apple，這個 repo 不含，使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
+- **只供個人學習**：不提供做好的辭典檔。請自己抓、自己用，不要把抓下來的內容或做好的辭典檔再散布出去。
+
+這不是官方專案。網站怎麼說、這個專案怎麼配合，寫在 [COPYRIGHT.md](COPYRIGHT.md)。
+
+## 使用風險
+
+- **不是官方工具**：這個工具不代表創價學會的立場。信仰和教學上的問題，以學會的指導為準。
+- **內容可能和原書不同**：換回來的缺字是從前後文、拼音和佛典原文推出來的，不是官方資料，字形也可能和紙本不同，對照表在 [`src/gaiji.ts`](src/gaiji.ts)。分段是照痕跡重排的，也可能分錯。引用之前請對照原網站或紙本。
+- **抓了自己用，責任自己負**：辭典是你的電腦自己去網站抓的。抓下來的內容和做好的辭典檔只能自己用，遵守網站的版權是你自己的責任。
+- **Apple 的工具不是從 Apple 下載**：一行安裝會從第三方備份下載 Apple 的辭典製作工具，並核對 SHA-256，確認和固定的版本一模一樣。介意的話，照下面「開發」的說明改用 Apple 官方的版本。
+- **不提供保證**：程式依 [MIT 授權](LICENSE)「按現狀」提供，作者不負任何保證或責任。
 
 ## 開發
 
@@ -74,10 +90,3 @@ npm run typecheck
 | `dictionary/` | 辭典的基本資料和樣式 |
 
 Apple 的辭典製作工具（Dictionary Development Kit）官方下載要登入，所以第一次 `npm run build` 會從 [nanoskript/dictionary-development-kit](https://github.com/nanoskript/dictionary-development-kit) 下載 Xcode 14.1 的版本。想用官方的，到 [Apple 的下載頁](https://developer.apple.com/download/all/)找 Additional Tools for Xcode，把裡面的 `Dictionary Development Kit` 資料夾放到 `gen/`，就不會再去抓。
-
-## 授權
-
-程式碼是 [MIT](LICENSE)，不包含這兩樣：
-
-- **辭典內容**：版權屬於創價學會。這個 repo 裡只有示範圖引用了幾行。
-- **Apple 的辭典製作工具**：版權屬於 Apple，這個 repo 不含，使用時請遵守 [Apple 的條款](https://www.apple.com/legal/sla/docs/xcode.pdf)。
