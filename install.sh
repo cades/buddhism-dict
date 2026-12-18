@@ -38,6 +38,10 @@ use_temporary_go() {
   shasum -a 256 -c go.sha256
   tar -xzf go*.darwin-*.tar.gz
   export PATH="$workspace/go/bin:$PATH"
+
+  # Go 每次編譯都會在這裡記本機使用統計，原本沒有這個資料夾的話，用完一起刪
+  go_config="$HOME/Library/Application Support/go"
+  [ -e "$go_config" ] || trap 'rm -rf "$workspace" "$go_config"' EXIT
 }
 
 main() {
