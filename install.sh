@@ -39,13 +39,22 @@ main() {
   cd "$workspace/source"
   export npm_config_cache="$workspace/npm-cache" npm_config_omit=dev npm_config_update_notifier=false
 
-  if [ "${1:-}" = --mdx ]; then
-    npm run mdx
-    cp gen/佛教哲學大辭典.mdx "$HOME/Downloads/"
-    echo "放在「下載項目」裡：佛教哲學大辭典.mdx"
-  else
-    npm start
-  fi
+  case "${1:-}" in
+    --mdx)
+      npm run mdx
+      cp gen/佛教哲學大辭典.mdx "$HOME/Downloads/"
+      echo "放在「下載項目」裡：佛教哲學大辭典.mdx"
+      ;;
+    --stardict)
+      npm run stardict
+      rm -f "$HOME/Downloads/佛教哲學大辭典-StarDict.zip"
+      zip -q -j -X "$HOME/Downloads/佛教哲學大辭典-StarDict.zip" gen/stardict/buddhism-dict.*
+      echo "放在「下載項目」裡：佛教哲學大辭典-StarDict.zip"
+      ;;
+    *)
+      npm start
+      ;;
+  esac
 }
 
 main "$@"
