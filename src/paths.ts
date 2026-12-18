@@ -18,5 +18,5 @@ export const STARDICT_FILES = join(STARDICT_DIR, "buddhism-dict");
 export const DICTGEN = join(GENERATED_DIR, "dictgen");
 export const KOBO_DIR = join(GENERATED_DIR, "kobo");
 export const KOBO_DICTFILE = join(KOBO_DIR, "buddhism-dict.df");
-/** Kobo 只認 dicthtml-語言代碼.zip 這種檔名；中文查中文的字典慣例用 zh-zh。 */
-export const KOBO_DICTIONARY = join(KOBO_DIR, "dicthtml-zh-zh.zip");
+/** Kobo 的字典清單直接顯示檔名，所以用辭典的名字；zh 開頭的語言代碼在韌體 4.38 上會被 Kobo 刪掉。 */
+export const KOBO_DICTIONARY = join(KOBO_DIR, `dicthtml-${DICTIONARY_NAME}.zip`);

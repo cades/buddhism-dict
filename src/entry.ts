@@ -38,12 +38,12 @@ export const definitionHtml = ({ pronunciation, paragraphs }: Entry) => [
 export const entryHtml = (entry: Entry) => [`<h1>${escapeXml(entry.term)}</h1>`, ...definitionHtml(entry)];
 
 /** 辭典 App 多半不讀外部 CSS，所以把樣式塞進每一筆詞條。 */
-export function inlineStyle(): string {
+export function inlineStyle(extraCss = ""): string {
   const css = readFileSync(join(TEMPLATE_DIR, "style.css"), "utf8")
     .replace(/@(charset|namespace)[^;]*;/g, "")
     .replace(/\s+/g, " ")
     .trim();
-  return `<style>${css}</style>`;
+  return `<style>${css}${extraCss}</style>`;
 }
 
 export const ABOUT_HTML = [

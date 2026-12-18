@@ -7,10 +7,11 @@ import { DICTGEN, DICTIONARY_NAME, KOBO_DICTFILE, KOBO_DICTIONARY, KOBO_DIR } fr
 
 await installDictgen();
 
-const style = inlineStyle();
+/** Kobo 查詢視窗預設的字型缺很多繁體字（例如「查」「啟」），要指定內建的文鼎 UD 晶熙黑體。 */
+const style = inlineStyle(" p { font-family: 'AR UDJingxihei'; }");
 const entries = loadEntries();
 const records = [
-  { key: DICTIONARY_NAME, html: ABOUT_HTML.join("") },
+  { key: DICTIONARY_NAME, html: style + ABOUT_HTML.join("") },
   ...entries.map((entry) => ({ key: entry.term, html: style + definitionHtml(entry).join("") })),
 ];
 

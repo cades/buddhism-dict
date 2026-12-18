@@ -26,7 +26,7 @@
 | **補回缺字** | 網站有約兩千處用了出版社自己造的字，一般電腦看不到，這裡大多換成真的字 |
 | **iPhone 也能查** | 做成 MDX 檔，放進 MDict 這類辭典 App 離線查 |
 | **其他辭典 App** | 做成 StarDict 檔，給 GoldenDict、KOReader 這類 App 用 |
-| **Kobo 也能查** | 做成 Kobo 的自訂字典，看書時選取文字就能查 |
+| **Kobo 也能查** | 做成 Kobo 的自訂字典，看書時長按或拖選就能查 |
 
 ## 安裝
 
@@ -76,12 +76,19 @@ Kobo 韌體 4.24 以後可以加自己的字典，不用改機。
 curl -fsSL https://raw.githubusercontent.com/cades/buddhism-dict/master/install.sh | bash -s -- --kobo
 ```
 
-做好的 `dicthtml-zh-zh.zip` 會放在「下載項目」。接著：
+做好的 `dicthtml-佛教哲學大辭典.zip` 會放在「下載項目」。接著：
 
 1. 用 USB 線把 Kobo 接上 Mac。
 2. 在 Finder 打開 KOBOeReader，按 Command-Shift-. 顯示隱藏資料夾。
-3. 把 `dicthtml-zh-zh.zip` 放進 `.kobo/custom-dict`，沒有這個資料夾就自己建一個。
-4. 退出 Kobo。看書時選取文字，在查詢視窗切換到這部字典。
+3. 把 `dicthtml-佛教哲學大辭典.zip` 放進 `.kobo/custom-dict`，沒有這個資料夾就自己建一個。
+4. 退出 Kobo，不用重開機。看書時長按一個字，在查詢視窗的字典清單選「dicthtml-佛教哲學大辭典.zip」。
+
+| 要查的 | 怎麼按 |
+| --- | --- |
+| 一個字 | 長按那個字 |
+| 兩個字以上的詞 | 手指按住第一個字，一口氣拖到最後一個字再放開 |
+
+先選一個字、再把選取範圍拉長，Kobo 不會查。
 
 Kobo 版要用 Go 編譯字典製作工具，沒有 Go 的話會暫時下載一份，用完就刪。
 
@@ -93,7 +100,7 @@ Kobo 版要用 Go 編譯字典製作工具，沒有 Go 的話會暫時下載一�
 - 網站改版就可能抓不到。筆數和網站說的不一樣時會直接報錯，不會做出缺頁的辭典。
 - iPhone 上要打開辭典 App 才能查，不能像 Mac 一樣選了就查。目前只在 MDict 上測過。
 - StarDict 檔還沒在 App 上測過，只用程式讀回來核對過。
-- Kobo 版還沒在機器上測過。長按中文可能只選到一個字，要拖曳把整個詞選起來；字典在查詢視窗顯示的名字也還不確定。
+- Kobo 版只在 Libra 2（韌體 4.38）上測過。放進去後清單上沒出現的話，接上電腦看檔案還在不在，不在就再複製一次。
 - 只在 Apple 晶片的 Mac 上測過。
 
 ## 授權與版權
@@ -129,7 +136,7 @@ npm run mdx                  # 抓網站，做成 iPhone 用的 gen/佛教哲學
 npm run build-mdx            # 已經抓過的話，只做 MDX
 npm run stardict             # 抓網站，做成 gen/stardict/ 裡的 StarDict 檔
 npm run build-stardict       # 已經抓過的話，只做 StarDict
-npm run kobo                 # 抓網站，做成 Kobo 用的 gen/kobo/dicthtml-zh-zh.zip
+npm run kobo                 # 抓網站，做成 Kobo 用的 gen/kobo/dicthtml-佛教哲學大辭典.zip
 npm run build-kobo           # 已經抓過的話，只做 Kobo 字典
 
 npm test

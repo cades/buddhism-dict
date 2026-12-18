@@ -50,7 +50,7 @@ Apple 的工具也不放在 repo 裡（2026-12 以前的舊版有放，已經拿
 
 ## 使用的人要注意
 
-- 不要把做好的辭典檔（`佛教哲學大辭典.dictionary`、`佛教哲學大辭典.mdx`、`佛教哲學大辭典-StarDict.zip` 和裡面的 `buddhism-dict.*`、Kobo 用的 `dicthtml-zh-zh.zip`）或抓下來的 `gen/dictionary.json` 分享給別人、放上網路，或拿去賣。
+- 不要把做好的辭典檔（`佛教哲學大辭典.dictionary`、`佛教哲學大辭典.mdx`、`佛教哲學大辭典-StarDict.zip` 和裡面的 `buddhism-dict.*`、Kobo 用的 `dicthtml-佛教哲學大辭典.zip`）或抓下來的 `gen/dictionary.json` 分享給別人、放上網路，或拿去賣。
 - 不要把辭典內容大量轉貼、重新發布，或用在商業用途。
 - 引用時以原網站或紙本為準，並附上出處。
 - 使用 Apple 的辭典製作工具時，請遵守 Apple 的條款。

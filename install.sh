@@ -76,8 +76,8 @@ main() {
       ;;
     --kobo)
       npm run kobo
-      cp gen/kobo/dicthtml-zh-zh.zip "$HOME/Downloads/"
-      echo "放在「下載項目」裡：dicthtml-zh-zh.zip"
+      cp gen/kobo/dicthtml-佛教哲學大辭典.zip "$HOME/Downloads/"
+      echo "放在「下載項目」裡：dicthtml-佛教哲學大辭典.zip"
       echo "接上 Kobo，把它放進 KOBOeReader 裡的 .kobo/custom-dict 資料夾（Finder 按 Command-Shift-. 顯示隱藏資料夾）"
       ;;
     *)
